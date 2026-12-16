@@ -1,0 +1,47 @@
+# LogSentry remediation suggestions
+# Review every line before applying. Addresses can be shared (NAT, VPN, CDN).
+
+## /etc/fail2ban/jail.local  (SSH)
+[sshd]
+enabled  = true
+maxretry = 5
+findtime = 10m
+bantime  = 1h
+
+## /etc/ssh/sshd_config  (then: sudo sshd -t && sudo systemctl reload ssh)
+PasswordAuthentication no
+PermitRootLogin no
+MaxAuthTries 3
+
+## /etc/fail2ban/jail.local  (web scanners)
+[nginx-botsearch]
+enabled  = true
+maxretry = 20
+findtime = 5m
+bantime  = 1h
+
+## nginx rate limiting
+# http { }   block:
+limit_req_zone $binary_remote_addr zone=perip:10m rate=10r/s;
+# server { } or location { } block:
+limit_req zone=perip burst=20 nodelay;
+
+## Firewall (ufw) - addresses with high or critical findings
+sudo ufw deny from 203.0.113.150
+sudo ufw deny from 203.0.113.45
+sudo ufw deny from 203.0.113.99
+sudo ufw deny from 192.0.2.77
+sudo ufw deny from 198.51.100.23
+sudo ufw deny from 203.0.113.200
+sudo ufw deny from 198.51.100.66
+sudo ufw deny from 198.51.100.200
+
+## nginx deny list - include it in the server { } block
+deny 203.0.113.150;
+deny 203.0.113.45;
+deny 203.0.113.99;
+deny 192.0.2.77;
+deny 198.51.100.23;
+deny 203.0.113.200;
+deny 198.51.100.66;
+deny 198.51.100.200;

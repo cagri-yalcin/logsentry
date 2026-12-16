@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logsentry"
+version = "0.1.0"
+description = "Detect SSH brute force, web scanners and injection attempts in Linux server logs, with zero dependencies."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "cagri-yalcin" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["security", "log-analysis", "blue-team", "ssh", "nginx", "intrusion-detection", "fail2ban"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+    "Topic :: System :: Logging",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+logsentry = "logsentry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
