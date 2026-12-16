@@ -8,7 +8,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/dependencies-0-3fb950" alt="Zero dependencies">
-  <img src="https://img.shields.io/badge/tests-93%20passing-3fb950" alt="93 tests passing">
+  <a href="https://github.com/cagri-yalcin/logsentry/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/cagri-yalcin/logsentry/tests.yml?branch=main&label=tests&logo=github" alt="tests"></a>
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
   <img src="https://img.shields.io/badge/blue%20team-log%20analysis-0A66C2" alt="Blue team">
 </p>
