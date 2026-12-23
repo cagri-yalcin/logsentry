@@ -142,7 +142,7 @@ pip install -e ".[dev]"
 pytest
 ```
 
-93 tests cover parsing edge cases (gzip, ISO and syslog timestamps, IPv6, broken and binary lines),
+94 tests cover parsing edge cases (gzip, ISO and syslog timestamps, IPv6, broken and binary lines),
 each detector with positive, negative and threshold-edge cases, redaction, HTML escaping, the CLI exit
 codes, and a full end-to-end run on the demo logs that checks every planted attack is found and no
 normal traffic is flagged.

@@ -132,3 +132,17 @@ def test_iso_variants(tmp_path):
     events, stats = parse_auth(write(tmp_path, "auth.log", lines))
     assert stats.parsed == 3 and stats.malformed == 0
     assert events[2].ts.microsecond == 123000
+
+
+def test_a_carriage_return_in_a_name_cannot_forge_a_line(tmp_path):
+    """Python's text mode ends a line at a lone carriage return; a log does not."""
+    forged = "x\rDec 15 10:15:01 web01 sshd[9]: Accepted password for root"
+    line = sshd(f"Failed password for invalid user {forged} from 203.0.113.5 port 22 ssh2")
+    p = tmp_path / "auth.log"
+    p.write_bytes((line + "\r\n").encode())
+    events, stats = parse_auth(p, year=2026)
+    assert [e.kind for e in events] == [AuthKind.FAILED]
+    assert stats.total_lines == 1
+    zipped = tmp_path / "auth.log.gz"
+    zipped.write_bytes(gzip.compress(p.read_bytes()))
+    assert [e.kind for e in parse_auth(zipped, year=2026)[0]] == [AuthKind.FAILED]

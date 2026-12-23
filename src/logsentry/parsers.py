@@ -19,10 +19,14 @@ from logsentry.models import AuthEvent, AuthKind, HttpRequest, ParseStats
 
 
 def open_lines(path: str | Path) -> Iterator[str]:
-    """Yield lines from a plain or .gz log file, replacing undecodable bytes."""
+    """Yield lines from a plain or .gz log file, replacing undecodable bytes.
+
+    Only a line feed ends a line. Python's default also accepts a lone carriage
+    return, and a user name holding one could then forge a line of its own.
+    """
     path = Path(path)
     opener = gzip.open if path.suffix == ".gz" else open
-    with opener(path, "rt", encoding="utf-8", errors="replace") as fh:
+    with opener(path, "rt", encoding="utf-8", errors="replace", newline="\n") as fh:
         for line in fh:
             yield line.rstrip("\r\n")
 
