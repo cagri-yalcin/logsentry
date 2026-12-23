@@ -77,7 +77,7 @@ Output in the `--out` directory:
 Terminal summary on the demo logs:
 
 ```text
-LogSentry 0.1.0
+LogSentry 0.1.1
   auth.log: 353 lines, 346 parsed, 6 ignored, 1 malformed
   access.log: 2117 lines, 2116 parsed, 0 ignored, 1 malformed
   findings: 3 critical, 7 high, 7 medium, 1 low
